@@ -18,12 +18,14 @@ test_zshrc_target="$task_test_root/dotfiles/.zshrc"
 test_env_file="$task_test_root/fixture.env"
 test_zshrc_for_run="$task_test_root/test.zshrc"
 test_plugin_manifest="$task_test_root/plugins.toml"
+empty_plugin_manifest="$task_test_root/empty-plugins.toml"
 test_codex_log="$task_test_root/codex.log"
 test_github_repo="$test_user_home/github/nested/project"
 export COPILOT_HOME="$test_copilot_home"
 export OPENCODE_HOME="$test_opencode_home"
 export AGENT_BIN_HOME="$test_bin_home"
-unset GETKAN_AI_PLUGIN_MANIFEST
+: >"$empty_plugin_manifest"
+export GETKAN_AI_PLUGIN_MANIFEST="$empty_plugin_manifest"
 python_cmd=""
 python_seen=0
 
@@ -620,5 +622,33 @@ grep -q '^error: project path contains unsupported control characters:' "$contro
   fail "installer did not report the invalid project path"
 [[ ! -e "$control_codex_home" && ! -L "$control_codex_home" ]] ||
   fail "invalid project path changed CODEX_HOME"
+
+ponytail_home="$task_test_root/ponytail user home"
+ponytail_codex_home="$task_test_root/ponytail codex"
+ponytail_copilot_home="$task_test_root/ponytail copilot"
+ponytail_opencode_home="$task_test_root/ponytail opencode"
+ponytail_log="$task_test_root/ponytail codex.log"
+: >"$ponytail_log"
+HOME="$ponytail_home" CODEX_HOME="$ponytail_codex_home" \
+  AGENTS_HOME="$task_test_root/ponytail agents" COPILOT_HOME="$ponytail_copilot_home" \
+  OPENCODE_HOME="$ponytail_opencode_home" ZDOTDIR="$task_test_root/ponytail zdotdir" \
+  AGENT_BIN_HOME="$task_test_root/ponytail bin" TEST_CODEX_LOG="$ponytail_log" \
+  PATH="$test_codex_bin:$PATH" env -u GETKAN_AI_PLUGIN_MANIFEST \
+  "$repo_root/scripts/install.sh" >/dev/null
+grep -Fqx 'plugin marketplace add DietrichGebert/ponytail' "$ponytail_log" ||
+  fail "installer did not add the Ponytail marketplace"
+grep -Fqx 'plugin add ponytail@ponytail' "$ponytail_log" ||
+  fail "installer did not add the Ponytail Codex plugin"
+grep -Eq '"plugin"[[:space:]]*:[[:space:]]*\[[[:space:]]*"@dietrichgebert/ponytail"([[:space:]]*]|[[:space:]]*,)' \
+  "$ponytail_opencode_home/opencode.json" ||
+  fail "installed OpenCode configuration does not enable Ponytail"
+grep -Fq '## Ponytail' "$ponytail_copilot_home/agents/getkan-ai.agent.md" ||
+  fail "managed Copilot agent is missing Ponytail guidance"
+grep -Fq 'Prefer existing project code, standard libraries, platform features, and' \
+  "$ponytail_copilot_home/agents/getkan-ai.agent.md" ||
+  fail "managed Copilot agent is missing Ponytail's reuse guidance"
+if grep -Fq '## Ponytail' "$ponytail_copilot_home/agents/control-ai.agent.md"; then
+  fail "Ponytail guidance leaked into the control agent"
+fi
 
 printf 'installer integration test passed\n'

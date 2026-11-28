@@ -78,6 +78,22 @@ This is additive. Existing local plugin configuration not declared by the
 manifest is preserved, and the installer does not track or copy downloaded
 plugins, caches, or credentials.
 
+## Ponytail
+
+The manifest declares the official `ponytail@ponytail` Codex plugin. Run
+`./scripts/install.sh` to synchronize it, then open `/hooks` in Codex, review
+and trust Ponytail's two hooks, and start a new thread. The hooks require Node.js
+on the non-interactive shell's `PATH`.
+
+The managed OpenCode configuration enables `@dietrichgebert/ponytail` using
+the OpenCode 1.x `plugin` key. OpenCode loads the package when started. The
+managed `getkan-ai` VS Code agent contains adapted Ponytail guidance only;
+it does not provide Ponytail's plugin hooks or mode commands. Other Copilot
+agents are unaffected.
+
+See [Ponytail's installation guide](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md)
+for upstream client-specific requirements and commands.
+
 ## GitHub project trust
 
 Codex project trust uses exact absolute project paths. A parent project entry

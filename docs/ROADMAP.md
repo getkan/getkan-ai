@@ -2,10 +2,48 @@
 
 ## Current state
 
-Stable. No active delivery phase, feature lifecycle stage, or planned features.
-The completed phases below describe delivery history. Previously listed
+The baseline is stable. Ponytail integration is complete. The completed
+phases below describe delivery history. Previously listed
 governance and local-model work is inactive, not completed or approved future
 work; resume it only on explicit request.
+
+| Entry | Status |
+| --- | --- |
+| Ponytail integration (`ponytail-integration`) | Complete |
+| Portable agent foundation | Complete |
+| Workflow alignment | Complete |
+| Enforced repository governance | Inactive |
+| Local model token optimization | Inactive |
+
+## Ponytail integration
+
+### Stage 1: Requirements
+
+The user selected Codex, OpenCode, and the managed VS Code `getkan-ai` agent.
+Requirements and verification goals are recorded in SPEC under
+`ponytail-integration`. The user confirmed the requirements discussion is
+complete and chose to remain on `main`.
+
+### Stage 2: Design and integration baseline
+
+The user approved Stage 2. SPEC records the client-specific design. The
+isolated installer integration test has an expected failure because the
+Ponytail marketplace is not yet declared; later assertions have not run.
+
+### Stage 3: Implementation
+
+The user approved implementation of all three selected client integrations
+and their documentation. Preserve existing client configuration and do not
+install dependencies on the user's behalf. The client configuration, scoped
+Copilot guidance, documentation, and local validation are complete.
+
+### Stage 4: Review and verification
+
+The user approved Stage 4, ran the installer, and reports verifying activation
+in all three clients. Local checks confirm Codex lists Ponytail as enabled, the
+managed OpenCode configuration is linked, and the installed Copilot agent
+contains Ponytail guidance. OpenCode plugin loading and Codex hook trust were
+reported by the user, not independently verified.
 
 ## Phase 1: Portable agent foundation
 

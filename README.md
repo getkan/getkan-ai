@@ -19,6 +19,10 @@ cp .env.example .env
 Restart Codex and VS Code after installation. The installer backs up managed
 files before replacing them and preserves client runtime state.
 
+Ponytail is configured for Codex and OpenCode, with adapted guidance in the
+VS Code `getkan-ai` agent. Codex hook trust and client-specific activation are
+described in [Agent layout and discovery](docs/AI_LAYOUT.md#ponytail).
+
 ## What is managed
 
 - Codex instructions, configuration, command rules, skills, and declared

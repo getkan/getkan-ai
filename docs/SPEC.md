@@ -157,5 +157,31 @@ repositories.
 
 ## Unresolved questions
 
-None for the supported baseline. No additional installer automation or feature
-expansion is currently planned.
+None for the supported baseline.
+
+## Ponytail integration
+
+Feature ID: `ponytail-integration`. Implementation is complete.
+
+- Integrate the official [Ponytail](https://github.com/DietrichGebert/ponytail)
+  plugin with Codex and OpenCode using their supported mechanisms.
+- Apply Ponytail guidance to the managed `getkan-ai` VS Code Copilot agent,
+  not to every Copilot session.
+- Preserve existing configuration and unrelated work. Provide the user with
+  any required installation commands and wait for confirmation instead of
+  installing packages or toolchains.
+- Verify client configuration and installer behavior with focused checks and
+  the repository validation gate. Document any client-specific activation or
+  limitations.
+
+### High-level design
+
+- Declare the upstream marketplace and plugin in the existing Codex plugin
+  manifest; retain the installer's existing additive synchronization.
+- Enable the upstream package in OpenCode's managed configuration using the
+  plugin key supported by the installed OpenCode 1.x client.
+- Include separately attributed Ponytail guidance in the rendered `getkan-ai`
+  agent without adding it to the control agent or global Copilot instructions.
+- Exercise all three outputs in isolated installer fixtures with a mocked Codex
+  CLI. Follow upstream instructions for Codex hook trust and client activation;
+  configuration tests do not establish live plugin behavior.

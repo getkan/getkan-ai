@@ -11,3 +11,11 @@
 # [[plugins]]
 # name = "example-plugin"
 # marketplace = "example-marketplace"
+
+[[marketplaces]]
+name = "ponytail"
+source = "DietrichGebert/ponytail"
+
+[[plugins]]
+name = "ponytail"
+marketplace = "ponytail"

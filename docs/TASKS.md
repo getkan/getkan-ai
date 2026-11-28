@@ -2,8 +2,50 @@
 
 ## Current status
 
-Stable. No active phase, selected session tasks, planned features, or pending
-feature approvals. Do not choose new work from historical proposals.
+The baseline is stable. Ponytail integration (`ponytail-integration`) is
+complete. Do not choose new work from historical proposals.
+
+## Ponytail integration
+
+- [x] Declare the upstream Codex marketplace and plugin and enable the
+  OpenCode plugin. Verify both with the isolated installer test.
+- [x] Add attributed Ponytail guidance to the managed Copilot agent only and
+  verify the generated agents.
+- [x] Document client activation, limitations, and user-run installation;
+  run repository validation.
+- [x] Complete the Stage 4 feature-wide review and verify live activation.
+
+Stage 2 baseline: `./scripts/test-install.sh` failed as expected with
+`installer did not add the Ponytail marketplace`; subsequent Ponytail
+assertions were not reached. `bash -n scripts/test-install.sh` and
+`git diff --check` for the changed Stage 2 files passed. No live plugin
+installation or activation was tested.
+
+Stage 3, first unit: `./scripts/test-install.sh` reached and passed the mocked
+Codex marketplace/plugin and installed OpenCode configuration assertions, then
+failed as expected at the unfinished Copilot guidance assertion. Live plugin
+loading and hook trust remain unverified. Awaiting the commit checkpoint before
+the next unit; the user authorized continuing without a commit.
+
+Stage 3, second unit: `./scripts/test-install.sh` passed, including the
+generated Copilot agent and control-agent scope checks. No live client activation
+was tested. The user authorized continuing without a commit.
+
+Stage 3, third unit: documentation was updated and `./scripts/validate.sh`
+passed, including installer tests and 23 skill checks. A review of the
+uncommitted integration changes found and corrected an unnecessary Python test
+dependency; `./scripts/validate.sh` passed again. The user reports completing
+installation and client activation.
+
+Stage 4: Initial local checks did not find the installed Codex plugin or
+Copilot guidance. After the user ran `./scripts/install.sh`, Codex reported
+Ponytail installed and enabled, and the installed Copilot agent contained the
+guidance. The OpenCode configuration link points to the managed source. The
+user reports verifying activation in all three clients; OpenCode plugin loading
+and Codex hook trust were not independently verified. Feature changes were
+reviewed against the base; unrelated worktree changes were preserved.
+`./scripts/validate.sh` passed after installation, including installer tests
+and 23 skill checks.
 
 ## Completed phase: Workflow alignment
 

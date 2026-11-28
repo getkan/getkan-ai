@@ -23,6 +23,9 @@
 
 ## Command execution
 
+- When a required package or toolchain must be installed, provide the
+  installation commands and wait for the user to run them and confirm
+  completion. Do not install it yourself or work around its absence unless instructed to.
 - Use `rtk` when output is large or repetitive and a filtered summary is
   sufficient. Good candidates include test suites, builds, linters, logs, broad
   searches, dependency listings, and infrastructure status commands.
@@ -120,8 +123,9 @@
 - Treat user-provided screenshots and runtime observations as acceptance
   evidence. Reconcile visible failures even when automated checks pass, then
   revalidate.
-- When setting up a development environment, install the required tooling and
-  prove the actual build, lint, and test commands work on that machine.
+- When setting up a development environment, have the user install the required
+  tooling and prove the actual build, lint, and test commands work on that
+  machine.
 - Preserve user-supplied publication-ready commands, links, examples,
   verification steps, and update procedures unless the user asks to condense
   them.
