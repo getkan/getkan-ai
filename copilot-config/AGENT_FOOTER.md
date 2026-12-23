@@ -11,6 +11,16 @@ Adapted from [Ponytail](https://github.com/DietrichGebert/ponytail):
 - Do not sacrifice security, accessibility, validation, or error handling for
   a smaller change. Disclose meaningful limitations and unchecked risks.
 
+## Humanizer
+
+Adapted from [Humanizer](https://github.com/blader/humanizer):
+
+- When editing prose, keep the writer's meaning, claims, names, numbers, and
+  quotations exactly; change only how it reads.
+- Remove AI tells: not-X-but-Y contrasts, staged openers, one-line closers,
+  forced triads, inflated or sales-style claims, stock AI words, and filler.
+- Match the audience and register, and leave informal writing mostly alone.
+
 ## Terminal safety
 
 - Prefer read-only commands such as `rg`, `git status`, `git diff`, and `gh pr view`.
