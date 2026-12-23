@@ -19,3 +19,27 @@ source = "DietrichGebert/ponytail"
 [[plugins]]
 name = "ponytail"
 marketplace = "ponytail"
+
+[[marketplaces]]
+name = "rea"
+source = "morluto/rea"
+
+[[marketplaces]]
+name = "last30days-skill"
+source = "mvanhorn/last30days-skill"
+
+[[marketplaces]]
+name = "humanizer"
+source = "blader/humanizer"
+
+[[plugins]]
+name = "rea"
+marketplace = "rea"
+
+[[plugins]]
+name = "last30days"
+marketplace = "last30days-skill"
+
+[[plugins]]
+name = "humanizer"
+marketplace = "humanizer"

@@ -94,6 +94,17 @@ agents are unaffected.
 See [Ponytail's installation guide](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md)
 for upstream client-specific requirements and commands.
 
+## Additional Codex plugins
+
+The manifest also declares `rea@rea`, `last30days@last30days-skill`, and
+`humanizer@humanizer`, which publish Codex marketplaces. Hallmark, Graphify,
+taste-skill, Scrapling, Impeccable, and diagram-design do not publish a Codex
+marketplace (or could not be found at the shown path), so they are not managed.
+
+OpenCode does not get these: only `rea-agents` is on npm, and it is a CLI/MCP
+server rather than an OpenCode plugin. The managed `getkan-ai` VS Code agent
+carries adapted Humanizer guidance only, without plugin hooks or commands.
+
 ## GitHub project trust
 
 Codex project trust uses exact absolute project paths. A parent project entry
